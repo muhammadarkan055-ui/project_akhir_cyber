@@ -415,6 +415,7 @@
                 Ubah satu karakter saja pada pesan untuk melihat bagaimana tanda tangan digital mendeteksi perubahan.
               </p>
             </div>
+            <div class="flex flex-wrap gap-2">
             <button
               type="button"
               id="simulate-tamper-btn"
@@ -422,6 +423,14 @@
             >
               Simulasi Ubah Pesan
             </button>
+            <button
+              type="button"
+              id="restore-message-btn"
+              class="text-xs font-mono px-3 py-1.5 rounded-lg bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 transition"
+            >
+              Pulihkan Pesan Asli
+            </button>
+            </div>
           </div>
 
           <div>
@@ -835,6 +844,7 @@
       wcModulusLength: 2048,
       wcKeyPair: null, // { publicKey, privateKey, publicPem, privatePem }
       lastSignaturePacket: null,
+      signedMessages: {}, // hash SHA-256 -> pesan asli yang ditandatangani
       liveHashHex: '',
     };
 
@@ -1066,6 +1076,7 @@
         };
 
         AppState.lastSignaturePacket = packet;
+        AppState.signedMessages[sha256Hex] = message;
         document.getElementById('signature-json-output').value = JSON.stringify(packet, null, 2);
         document.getElementById('sign-steps-box').textContent = [
           `1. Pesan diubah ke byte UTF-8 (${dataBytes.length} byte) & di-hash dengan SHA-256.`,
@@ -1213,6 +1224,23 @@
       showToast('Pesan dimodifikasi (+ "[DIUBAH]"). Klik "Verifikasi Tanda Tangan Digital" untuk melihat hasilnya.', 'warn');
     }
 
+    function restoreOriginalMessage() {
+      let hash;
+      try {
+        hash = JSON.parse(document.getElementById('verify-signature-input').value).messageSha256Hex;
+      } catch {
+        hash = null;
+      }
+      const original = AppState.signedMessages[hash];
+      if (original === undefined) {
+        showToast('Pesan asli untuk tanda tangan ini tidak tersimpan di sesi ini.', 'warn');
+        return;
+      }
+      document.getElementById('verify-message-input').value = original;
+      updatePipelineStatus({ verStatus: 'pending' });
+      showToast('Pesan asli dipulihkan. Klik "Verifikasi Tanda Tangan Digital" untuk memeriksanya.', 'success');
+    }
+
     // -------------------------------------------------------------------------
     // 6. SALIN KE CLIPBOARD & UNDUH JSON
     // -------------------------------------------------------------------------
@@ -1288,6 +1316,7 @@
       // Verify buttons
       document.getElementById('verify-signature-btn').addEventListener('click', handleVerifySignature);
       document.getElementById('simulate-tamper-btn').addEventListener('click', simulateTampering);
+      document.getElementById('restore-message-btn').addEventListener('click', restoreOriginalMessage);
       document.getElementById('load-latest-sig-btn').addEventListener('click', () => {
         if (!AppState.lastSignaturePacket) {
           showToast('Belum ada tanda tangan terakhir di sesi ini.', 'warn');
