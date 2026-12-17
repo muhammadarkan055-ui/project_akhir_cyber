@@ -144,7 +144,7 @@
   <!-- Main Content Container -->
   <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 space-y-8">
     <!-- ===================================================================== -->
-    <!-- TAB 1: KEY GENERATION (WEB CRYPTO API + TOY RSA MATH MODE)           -->
+    <!-- TAB 1: KEY GENERATION (WEB CRYPTO API)                                -->
     <!-- ===================================================================== -->
     <section id="panel-keys" class="tab-panel space-y-6">
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
@@ -152,33 +152,16 @@
         <div class="lg:col-span-5 space-y-5">
           <div class="rounded-2xl bg-navy-900 border border-slate-800/90 p-5 sm:p-6 space-y-5 shadow-lg">
             <div>
-              <h2 class="text-base sm:text-lg font-semibold text-white">Mode & Parameter Kunci RSA</h2>
+              <h2 class="text-base sm:text-lg font-semibold text-white">Parameter Kunci RSA</h2>
               <p class="text-xs sm:text-sm text-slate-400 mt-1">
-                Pilih <strong>Web Crypto API</strong> untuk standar kriptografi nyata (2048/4096-bit) atau <strong>Toy RSA Math Mode</strong> untuk menelusuri perhitungan matematis <code class="text-sky-300">p, q, n, φ(n), e, d</code> secara langsung.
+                Menggunakan <strong>Web Crypto API</strong> sesuai standar kriptografi nyata (2048/3072/4096-bit).
               </p>
             </div>
 
-            <!-- Mode Selector Cards -->
-            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-              <button
-                type="button"
-                id="mode-webcrypto-btn"
-                class="p-3.5 rounded-xl border text-left transition-all bg-sky-500/15 border-sky-500/50 text-white"
-              >
-                <div class="text-xs font-mono uppercase text-sky-300 font-semibold">Produksi / Standar</div>
-                <div class="text-sm font-semibold mt-0.5">Web Crypto API</div>
-                <p class="text-xs text-slate-300/80 mt-1">Kunci 2048/4096-bit, RSA-PSS &amp; PKCS#1 v1.5.</p>
-              </button>
-
-              <button
-                type="button"
-                id="mode-toy-btn"
-                class="p-3.5 rounded-xl border text-left transition-all bg-navy-950/70 border-slate-800 text-slate-300 hover:border-slate-700"
-              >
-                <div class="text-xs font-mono uppercase text-amber-300 font-semibold">Edukasi Matematis</div>
-                <div class="text-sm font-semibold mt-0.5">Toy RSA Math Mode</div>
-                <p class="text-xs text-slate-400 mt-1">Bilangan prima kecil, lihat rumus &amp; langkah BigInt.</p>
-              </button>
+            <div class="p-3.5 rounded-xl border bg-sky-500/15 border-sky-500/50 text-white">
+              <div class="text-xs font-mono uppercase text-sky-300 font-semibold">Produksi / Standar</div>
+              <div class="text-sm font-semibold mt-0.5">Web Crypto API</div>
+              <p class="text-xs text-slate-300/80 mt-1">Kunci 2048/3072/4096-bit, RSA-PSS &amp; PKCS#1 v1.5.</p>
             </div>
 
             <!-- Web Crypto Options -->
@@ -211,60 +194,6 @@
               </div>
             </div>
 
-            <!-- Toy RSA Controls -->
-            <div id="toy-controls" class="hidden space-y-4 pt-2 border-t border-slate-800/80">
-              <div class="p-3 rounded-xl bg-amber-500/10 border border-amber-500/30 text-xs text-amber-200 leading-relaxed">
-                <strong>Catatan Praktikum:</strong> Bilangan prima kecil (<code class="font-mono">p</code> dan <code class="font-mono">q</code>) hanya dipakai untuk pembelajaran agar mudah dihitung &amp; divisualisasikan. Jangan pernah menggunakan prima kecil pada sistem nyata!
-              </div>
-
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label for="toy-p-input" class="block text-xs font-medium text-slate-300 mb-1">
-                    Bilangan Prima <span class="font-mono text-sky-300">p</span>
-                  </label>
-                  <input
-                    id="toy-p-input"
-                    type="number"
-                    value="61"
-                    min="11"
-                    class="w-full rounded-xl bg-navy-950 border border-slate-700/80 px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-amber-400"
-                  />
-                </div>
-                <div>
-                  <label for="toy-q-input" class="block text-xs font-medium text-slate-300 mb-1">
-                    Bilangan Prima <span class="font-mono text-sky-300">q</span>
-                  </label>
-                  <input
-                    id="toy-q-input"
-                    type="number"
-                    value="53"
-                    min="11"
-                    class="w-full rounded-xl bg-navy-950 border border-slate-700/80 px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-amber-400"
-                  />
-                </div>
-              </div>
-
-              <div class="flex flex-wrap items-center justify-between gap-2">
-                <label for="toy-e-input" class="text-xs font-medium text-slate-300">
-                  Eksponen Publik <span class="font-mono text-emerald-300">e</span> (koprima dengan φ(n))
-                </label>
-                <button
-                  type="button"
-                  id="toy-random-primes-btn"
-                  class="text-xs font-mono px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 transition"
-                >
-                  Acak Prima Kecil
-                </button>
-              </div>
-              <input
-                id="toy-e-input"
-                type="number"
-                value="17"
-                min="3"
-                class="w-full rounded-xl bg-navy-950 border border-slate-700/80 px-3 py-2 text-sm font-mono text-white focus:outline-none focus:border-amber-400"
-              />
-            </div>
-
             <!-- Generate Action Button -->
             <button
               type="button"
@@ -279,7 +208,7 @@
           </div>
         </div>
 
-        <!-- Right Column: Key Inspector & Step-by-Step Math -->
+        <!-- Right Column: Key Inspector -->
         <div class="lg:col-span-7 space-y-5">
           <!-- Web Crypto Key Inspector -->
           <div id="webcrypto-key-display" class="rounded-2xl bg-navy-900 border border-slate-800/90 p-5 sm:p-6 space-y-4 shadow-lg">
@@ -329,52 +258,6 @@
                   class="p-3.5 rounded-xl bg-navy-950 border border-slate-800 text-xs font-mono text-rose-200/80 overflow-x-auto max-h-36"
                 >Klik "Bangkitkan Pasangan Kunci RSA" untuk membuat Private Key.</pre>
               </div>
-            </div>
-          </div>
-
-          <!-- Toy RSA Mathematical Breakdown -->
-          <div id="toy-key-display" class="hidden rounded-2xl bg-navy-900 border border-amber-500/30 p-5 sm:p-6 space-y-4 shadow-lg">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-              <div>
-                <h3 class="text-base sm:text-lg font-semibold text-white">Rincian Matematis Toy RSA</h3>
-                <p class="text-xs text-slate-400">
-                  Visualisasi langkah demi langkah pembentukan parameter kunci privat &amp; publik.
-                </p>
-              </div>
-              <span class="text-xs font-mono px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-300 border border-amber-500/30">
-                Modular Arithmetic (BigInt)
-              </span>
-            </div>
-
-            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="toy-params-grid">
-              <div class="p-3 rounded-xl bg-navy-950 border border-slate-800">
-                <div class="text-xs text-slate-400 font-mono">p (Prima 1)</div>
-                <div id="toy-val-p" class="text-lg font-mono font-bold text-sky-300 mt-0.5">-</div>
-              </div>
-              <div class="p-3 rounded-xl bg-navy-950 border border-slate-800">
-                <div class="text-xs text-slate-400 font-mono">q (Prima 2)</div>
-                <div id="toy-val-q" class="text-lg font-mono font-bold text-sky-300 mt-0.5">-</div>
-              </div>
-              <div class="p-3 rounded-xl bg-navy-950 border border-slate-800">
-                <div class="text-xs text-slate-400 font-mono">n = p × q (Modulus)</div>
-                <div id="toy-val-n" class="text-lg font-mono font-bold text-white mt-0.5">-</div>
-              </div>
-              <div class="p-3 rounded-xl bg-navy-950 border border-slate-800">
-                <div class="text-xs text-slate-400 font-mono">φ(n) = (p-1)(q-1)</div>
-                <div id="toy-val-phi" class="text-lg font-mono font-bold text-amber-300 mt-0.5">-</div>
-              </div>
-              <div class="p-3 rounded-xl bg-navy-950 border border-slate-800">
-                <div class="text-xs text-slate-400 font-mono">e (Kunci Publik)</div>
-                <div id="toy-val-e" class="text-lg font-mono font-bold text-emerald-300 mt-0.5">-</div>
-              </div>
-              <div class="p-3 rounded-xl bg-navy-950 border border-slate-800">
-                <div class="text-xs text-slate-400 font-mono">d = e⁻¹ mod φ(n)</div>
-                <div id="toy-val-d" class="text-lg font-mono font-bold text-rose-300 mt-0.5">-</div>
-              </div>
-            </div>
-
-            <div id="toy-steps-box" class="p-4 rounded-xl bg-navy-950 border border-slate-800 text-xs font-mono text-slate-300 space-y-1.5 leading-relaxed">
-              Belum ada perhitungan Toy RSA. Masukkan nilai prima lalu klik tombol pembangkitan kunci.
             </div>
           </div>
 
@@ -928,9 +811,6 @@
         </h3>
         <ul class="text-xs sm:text-sm text-amber-100/90 space-y-1.5 list-disc pl-5 leading-relaxed">
           <li>
-            <strong>Toy RSA Math Mode Hanya untuk Pembelajaran:</strong> Bilangan prima kecil (<code class="font-mono">p</code>, <code class="font-mono">q</code>) dan pemotongan <em>digest</em> pada mode <em>BigInt</em> dibuat agar perhitungan manual dan rumus modular mudah dipahami. Nilai <code class="font-mono">n</code> yang kecil dapat difaktorkan secara instan sehingga <strong>tidak aman</strong> untuk data sungguhan.
-          </li>
-          <li>
             <strong>Gunakan Standar &amp; Ukuran Kunci Memadai di Dunia Nyata:</strong> Sistem produksi memerlukan ukuran kunci yang memadai (umumnya minimal <strong>2048-bit</strong> untuk RSA), skema <em>padding</em> aman seperti <strong>RSA-PSS</strong>, fungsi hash kuat (seperti SHA-256), serta manajemen kunci yang aman.
           </li>
           <li>
@@ -946,17 +826,14 @@
      * =========================================================================
      * LAB TANDA TANGAN DIGITAL RSA - LOGIKA APLIKASI & KRIPTOGRAFI
      * Menggunakan Web Crypto API untuk operasi nyata (RSA-PSS / RSASSA-PKCS1-v1_5)
-     * serta BigInt modular arithmetic untuk mode edukatif "Toy RSA".
      * =========================================================================
      */
 
     // State global aplikasi selama sesi berlangsung
     const AppState = {
-      mode: 'webcrypto', // 'webcrypto' | 'toy'
       wcScheme: 'RSA-PSS', // 'RSA-PSS' | 'RSASSA-PKCS1-v1_5'
       wcModulusLength: 2048,
       wcKeyPair: null, // { publicKey, privateKey, publicPem, privatePem }
-      toyKeyPair: null, // { p, q, n, phi, e, d, stepsText }
       lastSignaturePacket: null,
       liveHashHex: '',
     };
@@ -1073,98 +950,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 3. LOGIKA MATEMATIKA BIGINT UNTUK TOY RSA MODE
-    // -------------------------------------------------------------------------
-    function isPrimeBigInt(num) {
-      if (num < 2n) return false;
-      if (num === 2n || num === 3n) return true;
-      if (num % 2n === 0n || num % 3n === 0n) return false;
-      for (let i = 5n; i * i <= num; i += 6n) {
-        if (num % i === 0n || num % (i + 2n) === 0n) return false;
-      }
-      return true;
-    }
-
-    function gcdBigInt(a, b) {
-      let x = a < 0n ? -a : a;
-      let y = b < 0n ? -b : b;
-      while (y !== 0n) {
-        const t = x % y;
-        x = y;
-        y = t;
-      }
-      return x;
-    }
-
-    /**
-     * Extended Euclidean Algorithm: mencari d sedemikian hingga (e * d) mod phi = 1
-     */
-    function modInverseBigInt(e, phi) {
-      let oldR = e;
-      let r = phi;
-      let oldS = 1n;
-      let s = 0n;
-
-      while (r !== 0n) {
-        const quotient = oldR / r;
-        [oldR, r] = [r, oldR - quotient * r];
-        [oldS, s] = [s, oldS - quotient * s];
-      }
-
-      if (oldR !== 1n) {
-        return null; // Tidak ada invers modular (tidak koprima)
-      }
-
-      return ((oldS % phi) + phi) % phi;
-    }
-
-    /**
-     * Square-and-multiply modular exponentiation: (base ^ exp) mod mod
-     */
-    function modPowBigInt(base, exp, mod) {
-      if (mod === 1n) return 0n;
-      let result = 1n;
-      let b = ((base % mod) + mod) % mod;
-      let e = exp;
-
-      while (e > 0n) {
-        if ((e & 1n) === 1n) {
-          result = (result * b) % mod;
-        }
-        e >>= 1n;
-        b = (b * b) % mod;
-      }
-      return result;
-    }
-
-    /**
-     * Mengubah 4 byte awal SHA-256 hex menjadi angka BigInt < n untuk Toy RSA
-     */
-    function sha256HexToToyDigestBigInt(hex, modulusN) {
-      const sliceHex = hex.slice(0, 8); // 32-bit slice
-      const rawVal = BigInt('0x' + sliceHex);
-      // Pastikan nilai berada dalam rentang [2, n - 1]
-      const safeMod = modulusN > 4n ? modulusN - 2n : 2n;
-      return (rawVal % safeMod) + 2n;
-    }
-
-    function pickRandomSmallPrimes() {
-      const smallPrimes = [17, 19, 23, 29, 31, 37, 41, 43, 47, 53, 59, 61, 67, 71, 73, 79, 83, 89, 97];
-      const idx1 = Math.floor(Math.random() * smallPrimes.length);
-      let idx2 = Math.floor(Math.random() * smallPrimes.length);
-      if (idx2 === idx1) idx2 = (idx1 + 1) % smallPrimes.length;
-
-      const p = smallPrimes[idx1];
-      const q = smallPrimes[idx2];
-      const phi = (p - 1) * (q - 1);
-      const candidatesE = [3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37];
-      const validE = candidatesE.find((cand) => cand < phi && gcdBigInt(BigInt(cand), BigInt(phi)) === 1n) || 3;
-
-      return { p, q, e: validE };
-    }
-
-    // -------------------------------------------------------------------------
-    // 4. PEMBANGKITAN KUNCI (WEB CRYPTO API & TOY RSA)
+    // 3. PEMBANGKITAN KUNCI (WEB CRYPTO API)
     // -------------------------------------------------------------------------
     async function generateWebCryptoKeys() {
       const modulusLength = parseInt(document.getElementById('key-size-select').value, 10) || 2048;
@@ -1224,75 +1010,8 @@
       }
     }
 
-    function generateToyRsaKeys() {
-      const pRaw = BigInt(document.getElementById('toy-p-input').value || '0');
-      const qRaw = BigInt(document.getElementById('toy-q-input').value || '0');
-      const eRaw = BigInt(document.getElementById('toy-e-input').value || '0');
-
-      if (!isPrimeBigInt(pRaw) || !isPrimeBigInt(qRaw)) {
-        showToast('Nilai p dan q harus berupa bilangan prima!', 'error');
-        return;
-      }
-      if (pRaw === qRaw) {
-        showToast('Pilih dua bilangan prima yang berbeda (p ≠ q) agar n tidak mudah difaktorkan.', 'warn');
-        return;
-      }
-
-      const n = pRaw * qRaw;
-      const phi = (pRaw - 1n) * (qRaw - 1n);
-
-      if (eRaw <= 1n || eRaw >= phi || gcdBigInt(eRaw, phi) !== 1n) {
-        showToast(`Eksponen e harus memenuhi 1 < e < φ(n) (${phi}) dan gcd(e, φ(n)) = 1.`, 'error');
-        return;
-      }
-
-      const d = modInverseBigInt(eRaw, phi);
-      if (!d) {
-        showToast('Invers modular d tidak ditemukan. Coba nilai e yang lain.', 'error');
-        return;
-      }
-
-      const stepsText = [
-        `1. Prima terpilih: p = ${pRaw}, q = ${qRaw}`,
-        `2. Modulus: n = ${pRaw} × ${qRaw} = ${n}`,
-        `3. Fungsi Totient Euler: φ(n) = (${pRaw} - 1) × (${qRaw} - 1) = ${pRaw - 1n} × ${qRaw - 1n} = ${phi}`,
-        `4. Cek koprima: gcd(${eRaw}, ${phi}) = ${gcdBigInt(eRaw, phi)} (Valid)`,
-        `5. Kunci Privat d: (${eRaw} × ${d}) mod ${phi} = ${(eRaw * d) % phi} → d = ${d}`,
-      ].join('\n');
-
-      AppState.toyKeyPair = {
-        p: pRaw,
-        q: qRaw,
-        n,
-        phi,
-        e: eRaw,
-        d,
-        stepsText,
-      };
-
-      document.getElementById('toy-val-p').textContent = pRaw.toString();
-      document.getElementById('toy-val-q').textContent = qRaw.toString();
-      document.getElementById('toy-val-n').textContent = n.toString();
-      document.getElementById('toy-val-phi').textContent = phi.toString();
-      document.getElementById('toy-val-e').textContent = eRaw.toString();
-      document.getElementById('toy-val-d').textContent = d.toString();
-      document.getElementById('toy-steps-box').textContent = stepsText;
-      document.getElementById('active-engine-badge').textContent = `Mode: Toy RSA (n=${n}, e=${eRaw}, d=${d})`;
-
-      updatePipelineStatus({ keyReady: true });
-      showToast(`Kunci Toy RSA berhasil dihitung (n = ${n}, d = ${d}).`, 'success');
-    }
-
-    function handleGenerateKeys() {
-      if (AppState.mode === 'webcrypto') {
-        generateWebCryptoKeys();
-      } else {
-        generateToyRsaKeys();
-      }
-    }
-
     // -------------------------------------------------------------------------
-    // 5. PENANDATANGANAN PESAN (SIGNING)
+    // 4. PENANDATANGANAN PESAN (SIGNING)
     // -------------------------------------------------------------------------
     async function refreshLiveHash() {
       const msg = document.getElementById('message-input').value || '';
@@ -1312,107 +1031,63 @@
 
       const sha256Hex = await computeSha256Hex(message);
 
-      if (AppState.mode === 'webcrypto') {
-        if (!AppState.wcKeyPair) {
-          showToast('Silakan bangkitkan kunci Web Crypto terlebih dahulu di Tab 1.', 'error');
-          switchTab('keys');
-          return;
-        }
+      if (!AppState.wcKeyPair) {
+        showToast('Silakan bangkitkan kunci Web Crypto terlebih dahulu di Tab 1.', 'error');
+        switchTab('keys');
+        return;
+      }
 
-        try {
-          const encoder = new TextEncoder();
-          const dataBytes = encoder.encode(message);
-          const signAlgorithm =
-            AppState.wcScheme === 'RSA-PSS'
-              ? { name: 'RSA-PSS', saltLength: 32 }
-              : { name: 'RSASSA-PKCS1-v1_5' };
+      try {
+        const encoder = new TextEncoder();
+        const dataBytes = encoder.encode(message);
+        const signAlgorithm =
+          AppState.wcScheme === 'RSA-PSS'
+            ? { name: 'RSA-PSS', saltLength: 32 }
+            : { name: 'RSASSA-PKCS1-v1_5' };
 
-          const sigBuffer = await crypto.subtle.sign(
-            signAlgorithm,
-            AppState.wcKeyPair.privateKey,
-            dataBytes
-          );
-          const signatureBase64 = arrayBufferToBase64(sigBuffer);
-
-          const packet = {
-            version: '1.0',
-            engine: 'WebCrypto',
-            scheme: AppState.wcScheme,
-            hashAlgorithm: 'SHA-256',
-            modulusBits: AppState.wcModulusLength,
-            signer,
-            timestamp: new Date().toISOString(),
-            messageSha256Hex: sha256Hex,
-            signatureBase64,
-            publicKeyPem: AppState.wcKeyPair.publicPem,
-          };
-
-          AppState.lastSignaturePacket = packet;
-          document.getElementById('signature-json-output').value = JSON.stringify(packet, null, 2);
-          document.getElementById('sign-steps-box').textContent = [
-            `1. Pesan diubah ke byte UTF-8 (${dataBytes.length} byte) & di-hash dengan SHA-256.`,
-            `2. Digest SHA-256: ${sha256Hex}`,
-            `3. Tanda tangan dihitung menggunakan Private Key (${AppState.wcScheme}, ${AppState.wcModulusLength}-bit).`,
-            `4. Hasil tanda tangan (Base64, ${signatureBase64.length} karakter) siap diverifikasi.`,
-          ].join('\n');
-
-          // Otomatis sinkronkan ke tab verifikasi agar mahasiswa bisa langsung menguji
-          document.getElementById('verify-message-input').value = message;
-          document.getElementById('verify-signature-input').value = JSON.stringify(packet, null, 2);
-
-          updatePipelineStatus({ sigReady: true, verStatus: 'pending' });
-          showToast('Pesan berhasil ditandatangani menggunakan Web Crypto API.', 'success');
-        } catch (err) {
-          console.error(err);
-          showToast('Gagal menandatangani pesan: ' + err.message, 'error');
-        }
-      } else {
-        // Toy RSA Signing Flow: h = digest(message) mod n, s = h^d mod n
-        if (!AppState.toyKeyPair) {
-          showToast('Silakan bangkitkan kunci Toy RSA terlebih dahulu di Tab 1.', 'error');
-          switchTab('keys');
-          return;
-        }
-
-        const { n, e, d } = AppState.toyKeyPair;
-        const hToy = sha256HexToToyDigestBigInt(sha256Hex, n);
-        const sToy = modPowBigInt(hToy, d, n);
+        const sigBuffer = await crypto.subtle.sign(
+          signAlgorithm,
+          AppState.wcKeyPair.privateKey,
+          dataBytes
+        );
+        const signatureBase64 = arrayBufferToBase64(sigBuffer);
 
         const packet = {
-          version: '1.0-toy',
-          engine: 'ToyRSA',
-          scheme: 'RSA-Textbook-Demo',
-          hashAlgorithm: 'SHA-256 (32-bit slice mod n)',
+          version: '1.0',
+          engine: 'WebCrypto',
+          scheme: AppState.wcScheme,
+          hashAlgorithm: 'SHA-256',
+          modulusBits: AppState.wcModulusLength,
           signer,
           timestamp: new Date().toISOString(),
           messageSha256Hex: sha256Hex,
-          toyMath: {
-            n: n.toString(),
-            e: e.toString(),
-            h: hToy.toString(),
-            signatureS: sToy.toString(),
-          },
+          signatureBase64,
+          publicKeyPem: AppState.wcKeyPair.publicPem,
         };
 
         AppState.lastSignaturePacket = packet;
         document.getElementById('signature-json-output').value = JSON.stringify(packet, null, 2);
         document.getElementById('sign-steps-box').textContent = [
-          `1. Digest SHA-256 penuh: ${sha256Hex.slice(0, 24)}...`,
-          `2. Nilai digest ringkas pada modulus n=${n}: h = ${hToy}`,
-          `3. Rumus Tanda Tangan: s = h^d mod n = ${hToy}^${d} mod ${n} = ${sToy}`,
-          `4. Nilai tanda tangan digital s = ${sToy} dikirim bersama pesan.`,
+          `1. Pesan diubah ke byte UTF-8 (${dataBytes.length} byte) & di-hash dengan SHA-256.`,
+          `2. Digest SHA-256: ${sha256Hex}`,
+          `3. Tanda tangan dihitung menggunakan Private Key (${AppState.wcScheme}, ${AppState.wcModulusLength}-bit).`,
+          `4. Hasil tanda tangan (Base64, ${signatureBase64.length} karakter) siap diverifikasi.`,
         ].join('\n');
 
+        // Otomatis sinkronkan ke tab verifikasi agar mahasiswa bisa langsung menguji
         document.getElementById('verify-message-input').value = message;
         document.getElementById('verify-signature-input').value = JSON.stringify(packet, null, 2);
 
         updatePipelineStatus({ sigReady: true, verStatus: 'pending' });
-        showToast(`Tanda tangan Toy RSA dibuat: s = ${sToy}`, 'success');
+        showToast('Pesan berhasil ditandatangani menggunakan Web Crypto API.', 'success');
+      } catch (err) {
+        console.error(err);
+        showToast('Gagal menandatangani pesan: ' + err.message, 'error');
       }
     }
 
     // -------------------------------------------------------------------------
-    // 6. VERIFIKASI TANDA TANGAN & DETEKSI MANIPULASI
+    // 5. VERIFIKASI TANDA TANGAN & DETEKSI MANIPULASI
     // -------------------------------------------------------------------------
     function renderVerdict({ isValid, title, description, currentHash, originalHash, steps }) {
       const box = document.getElementById('verification-verdict-box');
@@ -1465,52 +1140,6 @@
       const currentHashHex = await computeSha256Hex(verifyMessage);
       const originalHashHex = parsed.messageSha256Hex || '(Tidak tercantum pada paket)';
       const hashMatches = currentHashHex === originalHashHex;
-
-      // Verifikasi mode Toy RSA
-      if (parsed.engine === 'ToyRSA' && parsed.toyMath) {
-        if (!AppState.toyKeyPair) {
-          showToast('Kunci Toy RSA belum tersedia. Bangkitkan kunci Toy RSA di Tab 1 terlebih dahulu.', 'error');
-          return;
-        }
-
-        const { n, e } = AppState.toyKeyPair;
-        const sVal = BigInt(parsed.toyMath.signatureS);
-        const hComputed = sha256HexToToyDigestBigInt(currentHashHex, n);
-        const hRecovered = modPowBigInt(sVal, e, n);
-        const mathValid = hRecovered === hComputed && hashMatches;
-
-        const steps = [
-          `1. Hash SHA-256 pesan saat ini: ${currentHashHex.slice(0, 24)}...`,
-          `2. Digest ringkas dihitung ulang: h' = ${hComputed}`,
-          `3. Pemulihan dengan Kunci Publik (e=${e}, n=${n}): s^e mod n = ${sVal}^${e} mod ${n} = ${hRecovered}`,
-          `4. Perbandingan: hRecovered (${hRecovered}) ${hRecovered === hComputed ? '==' : '!='} h' (${hComputed}) dan Hash Pesan ${hashMatches ? 'IDENTIK' : 'BERBEDA'}.`,
-        ].join('\n');
-
-        if (mathValid) {
-          renderVerdict({
-            isValid: true,
-            title: 'Pesan Asli & Tanda Tangan Cocok (Toy RSA)',
-            description: 'Nilai s^e mod n sama dengan digest pesan dan hash SHA-256 tidak mengalami perubahan.',
-            currentHash: currentHashHex,
-            originalHash: originalHashHex,
-            steps,
-          });
-          showToast('Verifikasi Toy RSA berhasil: Tanda tangan VALID!', 'success');
-        } else {
-          renderVerdict({
-            isValid: false,
-            title: !hashMatches ? 'Isi Pesan Telah Dimodifikasi (Tampered Message)!' : 'Tanda Tangan Tidak Sesuai dengan Kunci Publik',
-            description: !hashMatches
-              ? 'Digest SHA-256 pesan berubah sehingga tidak cocok dengan tanda tangan digital asli.'
-              : 'Hasil s^e mod n tidak cocok dengan digest pesan atau kunci publik berbeda.',
-            currentHash: currentHashHex,
-            originalHash: originalHashHex,
-            steps,
-          });
-          showToast('Verifikasi gagal: Terdeteksi ketidaksesuaian data/tanda tangan.', 'error');
-        }
-        return;
-      }
 
       // Verifikasi mode Web Crypto API
       if (!AppState.wcKeyPair || !parsed.signatureBase64) {
@@ -1585,7 +1214,7 @@
     }
 
     // -------------------------------------------------------------------------
-    // 7. SALIN KE CLIPBOARD & UNDUH JSON
+    // 6. SALIN KE CLIPBOARD & UNDUH JSON
     // -------------------------------------------------------------------------
     function copyFromElement(elementId) {
       const el = document.getElementById(elementId);
@@ -1629,57 +1258,16 @@
     }
 
     // -------------------------------------------------------------------------
-    // 8. INISIALISASI EVENT LISTENERS
+    // 7. INISIALISASI EVENT LISTENERS
     // -------------------------------------------------------------------------
-    function setKeyMode(mode) {
-      AppState.mode = mode;
-      const wcBtn = document.getElementById('mode-webcrypto-btn');
-      const toyBtn = document.getElementById('mode-toy-btn');
-      const wcControls = document.getElementById('webcrypto-controls');
-      const toyControls = document.getElementById('toy-controls');
-      const wcDisplay = document.getElementById('webcrypto-key-display');
-      const toyDisplay = document.getElementById('toy-key-display');
-
-      if (mode === 'webcrypto') {
-        wcBtn.className = 'p-3.5 rounded-xl border text-left transition-all bg-sky-500/15 border-sky-500/50 text-white';
-        toyBtn.className = 'p-3.5 rounded-xl border text-left transition-all bg-navy-950/70 border-slate-800 text-slate-300 hover:border-slate-700';
-        wcControls.classList.remove('hidden');
-        toyControls.classList.add('hidden');
-        wcDisplay.classList.remove('hidden');
-        toyDisplay.classList.add('hidden');
-        document.getElementById('active-engine-badge').textContent = `Mode: Web Crypto (${AppState.wcScheme}, ${AppState.wcModulusLength}b)`;
-      } else {
-        toyBtn.className = 'p-3.5 rounded-xl border text-left transition-all bg-amber-500/15 border-amber-500/50 text-white';
-        wcBtn.className = 'p-3.5 rounded-xl border text-left transition-all bg-navy-950/70 border-slate-800 text-slate-300 hover:border-slate-700';
-        toyControls.classList.remove('hidden');
-        wcControls.classList.add('hidden');
-        toyDisplay.classList.remove('hidden');
-        wcDisplay.classList.add('hidden');
-        document.getElementById('active-engine-badge').textContent = 'Mode: Toy RSA (Matematika BigInt)';
-      }
-    }
-
     document.addEventListener('DOMContentLoaded', () => {
       // Tab navigation
       document.querySelectorAll('.tab-btn').forEach((btn) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
       });
 
-      // Key generation mode switch
-      document.getElementById('mode-webcrypto-btn').addEventListener('click', () => setKeyMode('webcrypto'));
-      document.getElementById('mode-toy-btn').addEventListener('click', () => setKeyMode('toy'));
-
-      // Toy RSA random primes helper
-      document.getElementById('toy-random-primes-btn').addEventListener('click', () => {
-        const picked = pickRandomSmallPrimes();
-        document.getElementById('toy-p-input').value = picked.p;
-        document.getElementById('toy-q-input').value = picked.q;
-        document.getElementById('toy-e-input').value = picked.e;
-        showToast(`Prima acak dipilih: p=${picked.p}, q=${picked.q}, e=${picked.e}`, 'info');
-      });
-
       // Generate keys button
-      document.getElementById('generate-keys-btn').addEventListener('click', handleGenerateKeys);
+      document.getElementById('generate-keys-btn').addEventListener('click', generateWebCryptoKeys);
 
       // Live SHA-256 hash on message typing
       document.getElementById('message-input').addEventListener('input', refreshLiveHash);
